@@ -1,0 +1,9 @@
+const express = require('express');
+const stationController = require('../controllers/stationController');
+
+const router = express.Router();
+
+router.get('/', stationController.getStations);
+router.get('/:id', stationController.getStationById);
+
+module.exports = router;

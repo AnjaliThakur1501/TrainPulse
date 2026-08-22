@@ -1,0 +1,39 @@
+# Configuration for Train ETA & Delay Prediction Engine
+
+app:
+  name: "Train ETA & Delay Prediction API"
+  version: "1.0.0"
+  host: "0.0.0.0"
+  port: 8000
+
+model:
+  name: "xgboost_delay_regressor"
+  save_dir: "models/saved"
+  target: "delay_minutes"
+  test_size: 0.2
+  random_state: 42
+  params:
+    n_estimators: 150
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+
+features:
+  numerical:
+    - current_speed_kmh
+    - distance_remaining_km
+    - historical_avg_delay_min
+    - weather_severity_index
+    - scheduled_duration_min
+    - speed_ratio
+  categorical:
+    - train_priority
+    - weather_condition
+  priority_weights:
+    Express: 1
+    Superfast: 2
+    Freight: 4
+    Passenger: 3
+    High Priority: 1

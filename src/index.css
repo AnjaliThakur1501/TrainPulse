@@ -1,0 +1,276 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* ============================================================
+   COFFEE RAILWAY PORTAL — Design System
+   Primary: Rich espresso browns (#0e0806 → #3d2314)
+   Accent:  Warm gold (#c8a060)
+   Text:    Cream (#f5e6d3) / Warm tan (#b8956a)
+   ============================================================ */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar - warm brown tones */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #1c100a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #5c3a1e;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8b5e3c;
+  }
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES (Coffee Theme Tokens)
+   ============================================================ */
+:root {
+  --coffee-950: #0e0806;
+  --coffee-900: #1c100a;
+  --coffee-800: #2c1a0e;
+  --coffee-700: #3d2314;
+  --coffee-600: #5c3a1e;
+  --coffee-500: #8b5e3c;
+  --coffee-400: #b8864e;
+  --coffee-300: #c8a060;
+  --coffee-200: #d4b07a;
+  --coffee-100: #e8d0a8;
+  --cream-100:  #f5e6d3;
+  --cream-200:  #ecddc8;
+  --tan-400:    #b8956a;
+  --tan-500:    #9a7a52;
+  --gold-accent: #c8a060;
+  --gold-bright: #e8b84b;
+  --copper:     #b87333;
+  --sienna:     #a0522d;
+}
+
+/* ============================================================
+   LEAFLET MAP — Coffee/Brown Glass Style
+   ============================================================ */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background-color: #1c100a;
+  outline: none;
+  font-family: 'Inter', inherit;
+}
+
+/* Modern Glassmorphic Leaflet Popups — Brown Glass */
+.custom-leaflet-popup .leaflet-popup-content-wrapper {
+  background: rgba(28, 16, 10, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(200, 160, 96, 0.25);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(200, 160, 96, 0.1);
+  border-radius: 1rem;
+  padding: 0;
+  color: #f5e6d3;
+  overflow: hidden;
+}
+
+.custom-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.custom-leaflet-popup .leaflet-popup-tip-container {
+  display: block;
+}
+
+.custom-leaflet-popup .leaflet-popup-tip {
+  background: rgba(28, 16, 10, 0.95);
+  border: 1px solid rgba(200, 160, 96, 0.25);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+.custom-leaflet-popup a.leaflet-popup-close-button {
+  top: 10px;
+  right: 12px;
+  color: #b8956a;
+  font-size: 18px;
+  padding: 4px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  transition: all 0.15s ease;
+  background: rgba(92, 58, 30, 0.4);
+}
+
+.custom-leaflet-popup a.leaflet-popup-close-button:hover {
+  color: #f5e6d3;
+  background: rgba(200, 160, 96, 0.6);
+}
+
+/* Custom Zoom Controls — Brown toned */
+.leaflet-control-zoom {
+  border: 1px solid rgba(200, 160, 96, 0.3) !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: rgba(28, 16, 10, 0.95) !important;
+  color: #c8a060 !important;
+  border-bottom: 1px solid rgba(200, 160, 96, 0.2) !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  font-weight: bold !important;
+  transition: all 0.2s ease !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: rgba(200, 160, 96, 0.2) !important;
+  color: #f5e6d3 !important;
+}
+
+/* Attribution control */
+.leaflet-control-attribution {
+  background: rgba(14, 8, 6, 0.8) !important;
+  color: #b8956a !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #c8a060 !important;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+/* Amber/Gold pulsing ring for train marker */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.85; }
+  50% { transform: scale(1.7); opacity: 0; }
+  100% { transform: scale(0.95); opacity: 0; }
+}
+
+.pulse-ring-animation {
+  animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Warm amber glow on train marker */
+@keyframes train-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px 2px rgba(200, 160, 96, 0.6), 0 0 30px 6px rgba(200, 160, 96, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px 5px rgba(200, 160, 96, 0.9), 0 0 50px 12px rgba(200, 160, 96, 0.35);
+  }
+}
+
+.train-glow-animation {
+  animation: train-glow 2.5s ease-in-out infinite;
+}
+
+/* Gold shimmer for active elements */
+@keyframes gold-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gold-shimmer {
+  background: linear-gradient(90deg, #c8a060 25%, #e8d090 50%, #c8a060 75%);
+  background-size: 200% auto;
+  animation: gold-shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle breathing glow for status indicators */
+@keyframes status-breathe {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.status-breathe {
+  animation: status-breathe 2s ease-in-out infinite;
+}
+
+/* Slide-in from left for admin panel */
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.slide-in-left {
+  animation: slide-in-left 0.3s ease-out forwards;
+}
+
+/* Fade-up entry */
+@keyframes fade-up {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.fade-up {
+  animation: fade-up 0.4s ease-out forwards;
+}
+
+/* Railway Track Pattern */
+.leaflet-railway-track {
+  stroke-dasharray: 8, 8;
+}
+
+/* Smooth Train Marker Gliding */
+.leaflet-marker-icon.custom-train-icon {
+  transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+/* Coffee glass card */
+.coffee-card {
+  background: rgba(28, 16, 10, 0.85);
+  border: 1px solid rgba(200, 160, 96, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(200, 160, 96, 0.08);
+}
+
+/* Gold border glow on hover */
+.gold-hover {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.gold-hover:hover {
+  border-color: rgba(200, 160, 96, 0.4) !important;
+  box-shadow: 0 0 0 1px rgba(200, 160, 96, 0.15), 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Admin panel divider */
+.brown-divider {
+  border-color: rgba(200, 160, 96, 0.15);
+}
